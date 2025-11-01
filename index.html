@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Guest Check-in — Demo</title>
+<style>
+  :root{
+    --card-w: min(520px, 92%);
+    --accent: rgba(120, 80, 40, 0.85);
+  }
+
+  html,body{
+    height:100%;
+    margin:0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color:#2b2b2b;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+.bg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('bg.jpeg');
+  background-size: cover;
+  background-position: center;
+  filter: blur(3px) brightness(0.9);
+  transform: scale(1.1);
+}
+
+
+
+  main{
+    position:relative;
+    min-height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:1;
+    padding: 48px 16px;
+  }
+
+
+  .card{
+    width: var(--card-w);
+    background: linear-gradient(180deg, #ECAF83,#FBDBBB, #F7A35A);
+    border-radius: 28px;
+    box-shadow: 0 30px 60px rgba(20,10,10,0.45), inset 0 -2px 0 rgba(0,0,0,0.03);
+    padding: 36px;
+    backdrop-filter: blur(6px) saturate(120%);
+    border: 2px solid #bb4600;
+    box-sizing: border-box;
+    justify-content: center;
+  }
+
+  .title {
+    text-align:center;
+    margin-bottom: 12px;
+  }
+
+  .title h1{
+    margin:0;
+    font-weight:600;
+    font-size: 1.5rem;
+    letter-spacing:0.2px;
+    color: #2b2b2b;
+  }
+
+  .title p {
+    margin:6px 0 0;
+    font-size:0.95rem;
+    color: #5a4b3a;
+  }
+
+  form {
+    margin-top: 18px;
+    display:grid;
+    gap: 14px;
+  }
+
+  label{
+    font-size:14px;
+    color:#4b3f36;
+    display:block;
+  }
+
+  .input {
+    width:90%;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid #D08C60;
+    background: transparent;
+   
+    font-size: 14px;
+    outline: none;
+    transition: box-shadow .12s, border-color .12s, transform .06s;
+  }
+
+  .input:focus{
+    border-color: var(--accent);
+    box-shadow: 0 6px 18px rgba(120,80,40,0.08);
+    transform: translateY(-1px);
+  }
+
+  .row {
+    display:flex;
+    gap:12px;
+  }
+
+  .muted{
+    text-align:center;
+    font-size:0.88rem;
+    color:#666;
+    margin-top: 6px;
+  }
+
+  .submit-wrap{
+    display:flex;
+    justify-content:center;
+    margin-top: 8px;
+  }
+
+  button[type="submit"]{
+    min-width: 140px;
+    padding: 12px 22px;
+    border-radius: 28px;
+    border: none;
+    cursor:pointer;
+    font-size:1rem;
+    background: linear-gradient(180deg, #B95A21, #ac4c12);
+    color: #FBDBBB;
+   
+  }
+
+  @media (max-width:420px){
+    .card{
+      padding: 22px;
+      border-radius: 20px;
+    }
+    .title h1{ font-size: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <main>
+    <section class="card" role="region" aria-labelledby="checkin-title">
+      <div class="title">
+        <h1 id="checkin-title">Guest Check-in</h1>
+        <p>Welcome — please fill your details</p>
+      </div>
+
+      <form id="checkinForm" onsubmit="return handleSubmit(event)">
+        <div>
+          <label for="name">Guest name</label>
+          <input id="name" name="name" class="input" type="text" placeholder="e.g. Sarah Connor" required />
+        </div>
+
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" class="input" type="email" placeholder="Enter Your Email" required />
+        </div>
+
+        <div>
+          <label for="phone">Phone Number</label>
+          <input id="phone" name="phone" class="input" type="tel" placeholder="+92 333 555 5555" />
+        </div>
+
+        <div class="muted">By submitting you agree to standard policies.</div>
+
+        <div class="submit-wrap">
+          <button type="submit">Submit</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+<script>
+  function handleSubmit(e){
+    e.preventDefault();
+    const form = e.target;
+    const data = {
+      name: form.name.value.trim(),
+      email: form.email.value.trim(),
+      phone: form.phone.value.trim()
+    };
+    
+    alert("Thanks, " + (data.name || "guest") + "! Your check-in data is received.");
+    form.reset();
+    return false;
+  }
+</script>
+</body>
+</html>
